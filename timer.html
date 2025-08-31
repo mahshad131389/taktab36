@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رامک - بازی</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    #gameFrame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      border: none;
+      z-index: 10;
+      background: transparent;
+    }
+    #mindar-ui,
+    #mindar-ui-scanning {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AR Scene -->
+  <a-scene mindar-image="imageTargetSrc: targets.mind;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="marker1" mindar-image-target="targetIndex: 0"></a-entity>
+
+    <a-entity id="marker2" mindar-image-target="targetIndex: 1"></a-entity>
+  </a-scene>
+
+  <iframe id="gameFrame" src="https://sorchi.liara.run/"></iframe>
+
+  <script>
+    const iframe = document.getElementById('gameFrame');
+    const marker1 = document.getElementById('marker1');
+    const marker2 = document.getElementById('marker2');
+
+    let activeTargets = { marker1: false, marker2: false };
+
+    function updateIframe() {
+      if (activeTargets.marker1 || activeTargets.marker2) {
+        iframe.style.display = 'block'; 
+      } else {
+        iframe.style.display = 'none';  
+      }
+    }
+
+    marker1.addEventListener('targetFound', () => {
+      activeTargets.marker1 = true;
+      updateIframe();
+    });
+    marker1.addEventListener('targetLost', () => {
+      activeTargets.marker1 = false;
+      updateIframe();
+    });
+
+    marker2.addEventListener('targetFound', () => {
+      activeTargets.marker2 = true;
+      updateIframe();
+    });
+    marker2.addEventListener('targetLost', () => {
+      activeTargets.marker2 = false;
+      updateIframe();
+    });
+  </script>
+
+</body>
+</html>
